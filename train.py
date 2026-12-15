@@ -17,11 +17,15 @@ SEED = 42
 
 
 def train(raw_path: Path | None, output: Path) -> dict:
+    hours, audit = one_row_per_hour(load_traffic(raw_path))
+    return run_experiment(chronological_split(hours), audit, output)
+
+
+def run_experiment(splits, audit: dict, output: Path) -> dict:
     import tensorflow as tf
 
     tf.keras.utils.set_random_seed(SEED)
-    hours, audit = one_row_per_hour(load_traffic(raw_path))
-    train_rows, val_rows, test_rows = chronological_split(hours)
+    train_rows, val_rows, test_rows = splits
     base = CalendarAverage(train_rows)
     scale = max(float(train_rows["traffic_volume"].mean()), 1.0)
     network = tf.keras.Sequential([

@@ -1,0 +1,66 @@
+{
+  "seed": 42,
+  "data_audit": {
+    "origin_exit": "18",
+    "destination_exit": "19",
+    "observed_hours": 8700,
+    "complete_days": 351,
+    "missing_hours_not_imputed": 60,
+    "observed_trips": 560804,
+    "source": "https://data.ny.gov/d/chzq-388p"
+  },
+  "selected_model": "baseline",
+  "selected_by": "lower validation MAE",
+  "split_rows": {
+    "train": 5798,
+    "validation": 1440,
+    "test": 1462
+  },
+  "split_ranges": {
+    "train": [
+      "2019-01-01 00:00:00",
+      "2019-08-31 23:00:00"
+    ],
+    "validation": [
+      "2019-09-01 00:00:00",
+      "2019-10-31 23:00:00"
+    ],
+    "test": [
+      "2019-11-01 00:00:00",
+      "2019-12-31 23:00:00"
+    ]
+  },
+  "validation": {
+    "baseline": {
+      "mae": 9.982892417699402,
+      "rmse": 15.170441749172587
+    },
+    "keras": {
+      "mae": 11.040257862290337,
+      "rmse": 16.62366048124075
+    }
+  },
+  "test": {
+    "baseline": {
+      "mae": 11.871510665577015,
+      "rmse": 20.845482236210195
+    },
+    "keras": {
+      "mae": 13.162535586577118,
+      "rmse": 21.343593232763478
+    }
+  },
+  "epochs_ran": 18,
+  "near_tie_margin_vehicles": 10,
+  "target_scale": 63.7819937909624,
+  "tensorflow_version": "2.20.0",
+  "bundled_replay": {
+    "days": [
+      "2019-11-04",
+      "2019-11-05",
+      "2019-11-06",
+      "2019-11-07"
+    ],
+    "rows": 96
+  }
+}

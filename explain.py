@@ -11,15 +11,15 @@ SCHEMA = {
 }
 
 
-def explanation(decision: dict, focus: str = "tradeoff") -> str:
+def explanation(decision: dict, focus: str = "tradeoff", *, units: str = "vehicles", scope: str = "one I‑94 sensor") -> str:
     if decision["too_close"]:
         first = "The two lowest forecasts are too close to call. There is no clear winner in this window."
     else:
-        first = f"{decision['hour']} has the lowest estimated traffic volume in this window."
+        first = f"{decision['hour']} has the lowest estimated count in this window."
     details = {
-        "tradeoff": f"The lowest two forecasts differ by about {decision['difference']:,} vehicles.",
+        "tradeoff": f"The lowest two forecasts differ by about {decision['difference']:,} {units}.",
         "uncertainty": "The comparison uses a validation-error heuristic, not a confidence interval.",
-        "scope": "This comparison is for one I‑94 sensor using historical data, not live traffic or travel time.",
+        "scope": f"This comparison covers {scope} using historical data, not live traffic or travel time.",
     }
     return f"{first} {details[focus]}"
 
