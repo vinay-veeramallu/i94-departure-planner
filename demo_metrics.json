@@ -1,0 +1,63 @@
+{
+  "seed": 42,
+  "data_audit": {
+    "raw_rows": 48204,
+    "unique_hours": 40575,
+    "duplicate_rows_removed": 7629,
+    "conflicting_hours_aggregated_by_median": 0
+  },
+  "selected_model": "keras",
+  "selected_by": "lower validation MAE",
+  "split_rows": {
+    "train": 25329,
+    "validation": 8713,
+    "test": 6533
+  },
+  "split_ranges": {
+    "train": [
+      "2012-10-02 09:00:00",
+      "2016-12-31 23:00:00"
+    ],
+    "validation": [
+      "2017-01-01 00:00:00",
+      "2017-12-31 23:00:00"
+    ],
+    "test": [
+      "2018-01-01 00:00:00",
+      "2018-09-30 23:00:00"
+    ]
+  },
+  "validation": {
+    "baseline": {
+      "mae": 278.66300794314395,
+      "rmse": 461.00141935785564
+    },
+    "keras": {
+      "mae": 245.22754034758202,
+      "rmse": 445.7814875225356
+    }
+  },
+  "test": {
+    "baseline": {
+      "mae": 272.8950544390168,
+      "rmse": 473.13362010586116
+    },
+    "keras": {
+      "mae": 250.08648211318737,
+      "rmse": 469.1589075057684
+    }
+  },
+  "epochs_ran": 14,
+  "near_tie_margin_vehicles": 245,
+  "target_scale": 3252.5119428323264,
+  "tensorflow_version": "2.20.0",
+  "bundled_replay": {
+    "days": [
+      "2018-08-20",
+      "2018-08-21",
+      "2018-08-22",
+      "2018-08-24"
+    ],
+    "rows": 96
+  }
+}
